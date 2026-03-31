@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Mart</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Mission Mart</div>
+    <input type="text" placeholder="Search products..." class="search-bar" />
+    <nav>
+      <a href="products.html">Products</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Mission Mart</h1>
+    <p>Your one-stop shop for futuristic essentials</p>
+    <button onclick="window.location.href='products.html'">Shop Now</button>
+  </section>
+
+  <section id="products" class="categories">
+    <h2>Shop by Category</h2>
+    <div class="gender-tabs">
+      <button onclick="window.location.href='mens.html'">Men</button>
+      <button onclick="window.location.href='womens.html'">Women</button>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <img src="https://via.placeholder.com/300x200?text=Electronics" alt="Electronics" />
+        <h3>Electronics</h3>
+        <button onclick="window.location.href='electronics.html'">Shop Electronics</button>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x200?text=Beauty+Products" alt="Beauty Products" />
+        <h3>Beauty Products</h3>
+        <button onclick="window.location.href='beauty.html'">Shop Beauty</button>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x200?text=Fashion" alt="Fashion" />
+        <h3>Fashion</h3>
+        <button onclick="window.location.href='fashion.html'">Shop Fashion</button>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x200?text=Shoes" alt="Shoes" />
+        <h3>Shoes</h3>
+        <button onclick="window.location.href='shoes.html'">Shop Shoes</button>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x200?text=Essentials" alt="Essentials" />
+        <h3>Essentials</h3>
+        <button onclick="window.location.href='essentials.html'">Shop Essentials</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="checkout">
+    <h2>Checkout</h2>
+    <p>Secure your gear and complete your mission.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Need support from HQ? Reach out below.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Mission Mart</p>
+  </footer>
+</body>
+</html>

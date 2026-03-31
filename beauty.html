@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Products | Mission Mart</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Mission Mart</div>
+    <input type="text" placeholder="Search products..." class="search-bar" />
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">cart</a>
+    </nav>
+  </header>
+
+  <section class="product-section">
+    <h2>Beauty Products</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Face+Cream" alt="Face Cream" />
+        <h3>Glow Face Cream</h3>
+        <p>₹499</p>
+        <button onclick="addToCart('Glow Face Cream', 499, 'https://via.placeholder.com/300x200?text=Face+Cream')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="lip balm.webp" alt="Lipstick" />
+        <h3>Matte Lipbalm</h3>
+        <p>₹299</p>
+        <button onclick="addToCart('Matte Lipstick', 299, 'https://via.placeholder.com/300x200?text=Lipstick')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Perfume" alt="Perfume" />
+        <h3>Floral Perfume</h3>
+        <p>₹899</p>
+        <button onclick="addToCart('Floral Perfume', 899, 'https://via.placeholder.com/300x200?text=Perfume')">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Mission Mart</p>
+  </footer>
+
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Mission Mart</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Mission Mart</div>
+    <input type="text" placeholder="Search products..." class="search-bar" />
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <section class="cart-section">
+    <h2>Checkout</h2>
+    <div id="checkout-items" class="product-grid"></div>
+    <div style="text-align:center; margin-top:2em;">
+      <h3 id="total-price">Total: ₹0</h3>
+      <button onclick="confirmPurchase()" style="padding:0.75em 1.5em; background:#febd69; border:none; font-weight:bold; border-radius:4px; cursor:pointer;">Confirm Purchase</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Mission Mart</p>
+  </footer>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const checkoutContainer = document.getElementById("checkout-items");
+    const totalPriceDisplay = document.getElementById("total-price");
+
+    function renderCheckout() {
+      checkoutContainer.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        checkoutContainer.innerHTML = "<p>Your cart is empty.</p>";
+        totalPriceDisplay.textContent = "Total: ₹0";
+        return;
+      }
+
+      cart.forEach(item => {
+        total += item.price;
+        const div = document.createElement("div");
+        div.className = "product-card";
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" />
+          <h3>${item.name}</h3>
+          <p>₹${item.price}</p>
+        `;
+        checkoutContainer.appendChild(div);
+      });
+
+      totalPriceDisplay.textContent = `Total: ₹${total}`;
+    }
+
+    function confirmPurchase() {
+      alert("Thank you! Your order has been placed.");
+      cart = [];
+      localStorage.removeItem("cart");
+      renderCheckout();
+    }
+
+    renderCheckout();
+  </script>
+</body>
+</html>

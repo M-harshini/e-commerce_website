@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | Mission Mart</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Mission Mart</div>
+    <input type="text" placeholder="Search products..." class="search-bar" />
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+    </nav>
+  </header>
+
+  <section class="product-section">
+    <h2>Our Products</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Neon+Hoodie" alt="Neon Hoodie" />
+        <h3>Neon Hoodie</h3>
+        <p>₹999</p>
+        <button onclick="addToCart('Neon Hoodie', 999, 'https://via.placeholder.com/300x200?text=Neon+Hoodie')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Cyber+Sneakers" alt="Cyber Sneakers" />
+        <h3>Cyber Sneakers</h3>
+        <p>₹1499</p>
+        <button onclick="addToCart('Cyber Sneakers', 1499, 'https://via.placeholder.com/300x200?text=Cyber+Sneakers')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Glitch+Glasses" alt="Glitch Glasses" />
+        <h3>Glitch Glasses</h3>
+        <p>₹799</p>
+        <button onclick="addToCart('Glitch Glasses', 799, 'https://via.placeholder.com/300x200?text=Glitch+Glasses')">Add to Cart</button>
+      </div>
+      
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Mission Mart</p>
+  </footer>
+
+  <script>
+    function addToCart(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price, image });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    }
+  </script>
+</body>
+</html>
